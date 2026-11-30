@@ -175,3 +175,11 @@ class Diagnosis(TestCase):
         )
         with self.assertRaises(ValueError):
             self.report([item(app=True)], requirements=[{"name": "backend-tests", "app_id": 1}])
+
+    def test_windows_bom_snapshot(self):
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as folder:
+            evidence = Path(folder) / "검사.json"
+            evidence.write_text(json.dumps(BASE, ensure_ascii=False), encoding="utf-8-sig")
+            self.assertEqual(main(["--snapshot", str(evidence)]), 1)

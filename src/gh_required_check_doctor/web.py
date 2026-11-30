@@ -17,7 +17,7 @@ MAX_BODY = 4 * 1024 * 1024
 
 
 def analyze(values: dict[str, str]) -> tuple[str, str]:
-    report = diagnose(json.loads(values["evidence"]))
+    report = diagnose(json.loads(values["evidence"].removeprefix("\ufeff")))
     lines = []
     for row in report["checks"]:
         lines.append(f"{row['state'].upper()} {row['name']} ({row['ref']}) — {row['evidence']}")

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import subprocess
 import sys
@@ -12,6 +13,10 @@ from .web import add_options, serve
 
 
 def main(argv: list[str] | None = None) -> int:
+    if argv is None and sys.platform == "win32":
+        for stream in (sys.stdin, sys.stdout, sys.stderr):
+            if isinstance(stream, io.TextIOWrapper) and not stream.isatty():
+                stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(
         description="Explain named required status checks on GitHub.com"
     )
@@ -63,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             if args.save or args.repo:
                 raise ValueError("--save and --repo apply only to live collection")
-            data = json.loads(Path(args.snapshot).read_text(encoding="utf-8"))
+            data = json.loads(Path(args.snapshot).read_text(encoding="utf-8-sig"))
         report = diagnose(data)
         if args.save:
             with Path(args.save).open("x", encoding="utf-8") as out:
