@@ -21,7 +21,9 @@ def api(path: str, pages: bool = False):
     args = ["gh", "api", "--hostname", "github.com", "--method", "GET"]
     if pages:
         args.extend(["--paginate", "--slurp"])
-    result = subprocess.run([*args, path], check=False, text=True, capture_output=True, timeout=90)
+    result = subprocess.run(
+        [*args, path], check=False, encoding="utf-8", capture_output=True, timeout=90
+    )
     if result.returncode:
         raise ApiError(result.stderr.strip() or "gh api failed")
     return json.loads(result.stdout)
@@ -138,6 +140,8 @@ def collect(repo: str, number: int) -> dict:
     if (
         latest["head"]["sha"] != head_sha
         or latest["base"]["sha"] != pr["base"]["sha"]
+        or latest["base"]["ref"] != pr["base"]["ref"]
+        or latest.get("merge_commit_sha") != merge_sha
         or latest["state"] != "open"
     ):
         raise ValueError("pull request changed during collection; retry")

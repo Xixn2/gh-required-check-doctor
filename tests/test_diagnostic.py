@@ -165,3 +165,13 @@ class Diagnosis(TestCase):
         report = diagnose(collect("octo/test", 2))
         self.assertEqual(report["exit_code"], 3)
         self.assertEqual(report["checks"][0]["name"], "ci")
+
+    def test_status_kind_and_app_id_cannot_falsely_satisfy_requirements(self):
+        self.assertEqual(
+            self.report(
+                [item("skipped", None, "status")], requirements=[{"name": "backend-tests"}]
+            )["exit_code"],
+            3,
+        )
+        with self.assertRaises(ValueError):
+            self.report([item(app=True)], requirements=[{"name": "backend-tests", "app_id": 1}])

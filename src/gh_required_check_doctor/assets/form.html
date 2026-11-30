@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Required Check Doctor</title><link rel="stylesheet" href="/ui.css">
+<main><h1>GitHub Required Check Doctor</h1><p>Find missing and incomplete GitHub checks from a saved pull request snapshot.</p>
+<p>The host running this tool processes submitted JSON in memory.</p>
+{report}
+<form action="/" method="post" accept-charset="UTF-8">
+<label for="evidence">Pull request evidence (JSON)</label><textarea id="evidence" name="evidence" rows="7" spellcheck="false" required>{evidence}</textarea>
+<label for="evidence-file">Load pull request evidence file</label><input id="evidence-file" data-target="evidence" type="file" accept=".json,application/json">
+<p id="status" role="status"></p>
+<button type="submit">Diagnose checks</button>
+</form></main><script src="/files.js" defer></script></html>

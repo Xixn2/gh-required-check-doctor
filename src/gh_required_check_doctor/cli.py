@@ -8,12 +8,42 @@ from pathlib import Path
 
 from .analysis import diagnose
 from .github import ApiError, collect
+from .web import add_options, serve
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Explain named required status checks on GitHub.com"
     )
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ["web"]:
+        web = argparse.ArgumentParser(
+            prog=parser.prog + " web", description="Inspect saved evidence in a browser"
+        )
+        add_options(web)
+        source = web.add_mutually_exclusive_group()
+        source.add_argument("--snapshot", help="initial evidence file")
+        source.add_argument("--pr", type=int, help="collect evidence for this open PR on startup")
+        web.add_argument("--repo", help="OWNER/REPO for --pr")
+        options = web.parse_args(argv[1:])
+        try:
+            if (options.pr is None) != (options.repo is None):
+                raise ValueError("--pr and --repo must be supplied together")
+            initial = None
+            if options.pr is not None:
+                initial = {
+                    "evidence": json.dumps(
+                        collect(options.repo, options.pr), indent=2, ensure_ascii=False
+                    )
+                }
+            elif options.snapshot:
+                initial = {"evidence": Path(options.snapshot).read_text(encoding="utf-8-sig")}
+            serve(options.bind, options.port, initial)
+        except (OSError, TypeError, ValueError, ApiError, subprocess.TimeoutExpired) as error:
+            print(str(error), file=sys.stderr)
+            return 2
+        return 0
+    parser.epilog = "Use 'gh-required-check-doctor web --help' for the browser interface."
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument(
         "--snapshot", metavar="FILE", help="diagnose saved evidence without GitHub access"

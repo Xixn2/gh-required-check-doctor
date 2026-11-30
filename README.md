@@ -13,6 +13,8 @@ python -m pip install .
 gh-required-check-doctor --snapshot examples/path-filter.json
 ```
 
+On Windows PowerShell activate the environment with `.\.venv\Scripts\Activate.ps1`. You can also invoke `.\.venv\Scripts\python.exe -m pip` directly.
+
 The example exits 1 and reports:
 
 ```text
@@ -41,6 +43,18 @@ The live collector uses GET requests through `gh`. It examines repository rulese
 Check runs with `success`, `neutral` or `skipped` satisfy a matching requirement. An App-pinned requirement needs evidence for the expected publisher. Legacy commit statuses with an unverified publisher produce an unknown verdict for a pinned requirement. If test-merge observations exist, the report evaluates that ref. Re-run after GitHub finishes computing or updating a test merge.
 
 The tool reports on named required status checks. Reviews, conflicts, merge queues, organization-required workflows and third-party merge policies can affect whether GitHub permits a merge. Limited access to rule settings produces an incomplete report. Workflow explanations are possible causes. Static matching handles literal job names and ordered `*`, `**`, and negative path filters. Dynamic job names, reusable workflows, complex patterns and truncated change lists require manual inspection.
+
+## Open the diagnostic in a browser
+
+```sh
+gh-required-check-doctor web
+gh-required-check-doctor web --snapshot evidence.json
+gh-required-check-doctor web --repo OWNER/REPO --pr 42
+```
+
+Open the printed address (default port 8765). The form supports pasting JSON with JavaScript disabled and selecting a JSON file with JavaScript enabled. Live mode reads the specified PR once at startup using the host's GitHub CLI. Reloading the form restores that snapshot.
+
+For another device on the same trusted network, start `gh-required-check-doctor web --bind 0.0.0.0` and visit the host computer's LAN IP and port. The host receives the submitted JSON. People who can reach the service can read its preloaded sample or snapshot. The default listens only on loopback. For shared deployments, put TLS and access control at the proxy. Use Ctrl+C to stop the host.
 
 ## Development
 

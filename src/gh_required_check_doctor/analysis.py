@@ -86,6 +86,13 @@ PENDING = {"pending", "queued", "in_progress", "waiting", "requested"}
 
 def state_of(item: dict) -> str:
     state = item["state"]
+    if item["kind"] == "status":
+        return {
+            "success": "passed",
+            "pending": "running",
+            "failure": "failed",
+            "error": "failed",
+        }.get(state, "unknown")
     if state in SUCCESS:
         return "passed"
     if state in PENDING:
@@ -147,6 +154,7 @@ def validate(data: Any) -> None:
             or not isinstance(row.get("name"), str)
             or not isinstance(row.get("state"), str)
             or row.get("kind") not in ("check", "status")
+            or (row.get("app_id") is not None and type(row["app_id"]) is not int)
         ):
             raise ValueError("invalid observation")
     hints = data.get("hints", {})
