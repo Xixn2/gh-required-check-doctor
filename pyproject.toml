@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gh-required-check-doctor"
+version = "0.1.0"
+description = "Explain GitHub required checks using read-only evidence"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0.2,<7"]
+
+[project.scripts]
+gh-required-check-doctor = "gh_required_check_doctor.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Xixn2/gh-required-check-doctor"
+Issues = "https://github.com/Xixn2/gh-required-check-doctor/issues"
+
+[project.optional-dependencies]
+dev = ["build", "ruff", "mypy", "types-PyYAML"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+check_untyped_defs = true
+warn_unused_ignores = true
