@@ -1,6 +1,29 @@
 # GitHub Required Check Doctor
 
+English · [한국어](README.ko.md)
+
 Find which named status checks are keeping a GitHub.com pull request waiting. The CLI reads branch requirements, check runs and commit statuses, then shows the evidence behind each verdict. An offline snapshot can be shared and replayed.
+
+For example, a pull request that only changes documentation may still require a backend check whose workflow runs only for backend files. The example below shows both the missing check name and the path filter that may explain its absence.
+
+## Get the source or install a release
+
+To run the examples below, clone the repository and work from its root.
+
+```sh
+git clone https://github.com/Xixn2/gh-required-check-doctor.git
+cd gh-required-check-doctor
+```
+
+To install the packaged tool in another project, download `gh_required_check_doctor-0.2.0-py3-none-any.whl` from [Releases](https://github.com/Xixn2/gh-required-check-doctor/releases) and run this command in the download directory. Use Python 3.10 or later in a virtual environment.
+
+```sh
+python -m pip install gh_required_check_doctor-0.2.0-py3-none-any.whl
+```
+
+## Choose an input
+
+Use a saved snapshot when reproducing a colleague’s report or diagnosing a CI failure offline. For a current pull request, use `--repo OWNER/REPO --pr NUMBER` with the repository and number of the open PR. Use `web` to open the bundled example without credentials. The [sample evidence](examples/path-filter.json) shows the versioned input format. In JSON output, inspect `checks`, `requirements_complete`, `warnings` and `exit_code` together.
 
 ## Install and try
 
@@ -69,4 +92,4 @@ python -m build
 
 Add a minimal anonymized snapshot and expected verdict when reporting a misclassification. The test suite exercises pagination, App pinning, stale legacy statuses, synthetic merge commits, filter ordering and incomplete rule access.
 
-[GitHub status-check troubleshooting](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks) · [MIT license](LICENSE)
+[GitHub status-check troubleshooting](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks) · [MIT license](LICENSE) · [한국어 라이선스 안내](LICENSE.ko.md)
