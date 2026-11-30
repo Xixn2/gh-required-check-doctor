@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "requirements": [{"name": "backend-tests","app_id": 15368}],
+  "rules_complete": true,
+  "head": [],
+  "merge": [],
+  "warnings": [],
+  "hints": {"backend-tests":[".github/workflows/backend.yml: paths filter excludes the changed paths"]}
+}
